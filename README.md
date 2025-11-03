@@ -1,61 +1,44 @@
-Welcome to the update of nominal digital communications, this code is the basis schema for Tachyonic Communications.
+## Tachyon Communications Schema
 
-This system has a modelling for signal transmission, linguistic interpretation, database logging, 
-azimuthal adjustments and analytical investigatory solutions.
-Includes a buffer to simulate communication throughput, i.e register.
+This repository contains a toy model of a superluminal communications stack.
+The goal is to demonstrate how the different moving parts of the schema fit
+together rather than to provide a production-ready implementation.
 
-The project is based through the particle "theorised" to always travel faster than light supporting a superluminal
-framework of data and information highway.
+The core simulation covers the following concerns:
 
-It logs, supported through input, directional corrections of azimuthal event logs and storage and retrieval of database
-findings.
+* **Signal propagation** – models the flight time for faster-than-light
+  (tachyon) transmissions between 3D coordinates.
+* **Azimuthal correction** – ensures the destination vector is rotated relative
+  to the source when directional adjustments are applied.
+* **Linguistic interpretation** – provides a small keyword driven interpreter
+  used to prioritise emergency traffic.
+* **Persistence** – logs every processed signal into a SQLite database with
+  structured metadata and timestamps.
+* **Analytics** – computes aggregate statistics for successfully processed
+  signals.
 
-Features but in bullet point ;)
-* FTL Tachyon Signal Simulation.
-  * Azimuthal corrections applied using rotation matrices.
-  * Linguistic interpretation.
-* Content is analyzed for keywords.
-  * Produces contextual responses.
-* SQLite Database Integration,
-  *Every Signal is logged with:
-  *Source & Destination (3D Coordinates)
-  *Azimuth Angle
-  *Velocity
-  *Time of Flight
-  *Linguistic content
-  *Processing status
-  *Timestamp
-*Communication Buffer
-  *Uses a deque with configurable Buffer_Size
-  *Handles overflow gracefully.
-*Tachyon Resistor
-  *Regulates signal velocity with a congfigurable resistance factor
-*Data Analytics
-  *Generates statistics on processed signals
-    *Total Count
-    *Average time of flight
-    *Average Velocity
-Requirements (simples)
-*Python 3.8+
-*Libraries:
-*sqlite3
-*numpy
-*math
-*collections
-*datetime
-*logging
+### Requirements
 
-Install dependencies:
-pip install numpy
+* Python 3.9+
+* [NumPy](https://numpy.org/) – `pip install numpy`
 
-Usage
-Run the sim:
-python tachyon_simulation.py
+All other dependencies come from the Python standard library.
+
+### Usage
+
+Run the bundled simulation directly:
+
+```bash
+python Tachyon_Comms.py
+```
 
 This will:
-1. Intialize the SQLite database(tachyon_signals3.db)
-2. Geberate sample tachyon signals.
-3. Add them to the communication buffer.
-4. process signals (azimuth correction + linguistic interpretation).
-5. Log all results in database.
-6. Generate summary analytics
+
+1. Initialise the SQLite database (`tachyon_signals3.db`).
+2. Generate sample tachyon signals.
+3. Apply azimuth corrections and linguistic interpretation.
+4. Persist the results to the database.
+5. Emit summary analytics to the log output.
+
+The database file is created in the same directory as the script.  You can
+inspect the stored data using any SQLite tooling.
